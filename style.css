@@ -1,0 +1,242 @@
+:root {
+  --bg: #141210;
+  --panel: #1c1a17;
+  --line: #2c2924;
+  --text: #ece6dc;
+  --muted: #8d867a;
+  --faint: #5f594f;
+  --accent: #c9764a;
+  --radius: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+/* iOS 上 100% 会跟着地址栏伸缩跳动，dvh 才是稳定的可视高度 */
+@supports (height: 100dvh) {
+  html,
+  body {
+    height: 100dvh;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 22px;
+  flex: none;
+}
+
+.bar.tools {
+  border-top: 1px solid var(--line);
+  padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  flex: 1;
+  min-width: 0;
+}
+
+.count {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+}
+
+/* 尺寸由 app.js 的 resize() 按可用宽高算出来，
+   元素盒子必须和画出来的区域完全一致，指针坐标才不会错位 */
+canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: var(--radius);
+}
+
+body[data-phase="play"] canvas {
+  cursor: grab;
+}
+
+body[data-phase="play"] canvas.dragging {
+  cursor: grabbing;
+}
+
+.done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 11, 10, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.done[hidden] {
+  display: none;
+}
+
+.done-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  text-align: center;
+  min-width: 240px;
+}
+
+.big {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.muted {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #17120e;
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.btn.ghost:hover {
+  border-color: var(--faint);
+  opacity: 1;
+}
+
+.btn.ghost[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 按阶段显示工具 */
+body[data-phase="tear"] #btn-peek,
+body[data-phase="tear"] #btn-shuffle,
+body[data-phase="play"] #btn-auto,
+body[data-phase="play"] #btn-start,
+body[data-phase="done"] #btn-auto,
+body[data-phase="done"] #btn-start,
+body[data-phase="done"] #btn-peek,
+body[data-phase="done"] #btn-shuffle {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  background: #262320;
+  border: 1px solid #3a352f;
+  color: var(--text);
+  padding: 9px 18px;
+  border-radius: 999px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* 窄屏：不用媒体查询，跟版式走。竖屏版式一定出现在窄屏上，
+   这样样式和 app.js 的版式判断用的是同一个信号，不会互相打架。 */
+body[data-layout="port"] .bar {
+  padding: 10px 14px;
+  gap: 10px;
+}
+
+body[data-layout="port"] .bar.tools {
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  gap: 8px;
+  justify-content: center;
+}
+
+body[data-layout="port"] .bar.tools .btn {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+body[data-layout="port"] .brand {
+  font-size: 18px;
+}
+
+body[data-layout="port"] .hint {
+  font-size: 12.5px;
+}
+
+body[data-layout="port"] .count {
+  font-size: 13px;
+}
+
+body[data-layout="port"] .toast {
+  bottom: 96px;
+}

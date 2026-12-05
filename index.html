@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#141210" />
+  <title>撕</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-phase="tear">
+
+<header class="bar">
+  <div class="brand">撕</div>
+  <p class="hint" id="hint">在图上划一道，把纸撕开。</p>
+  <p class="count" id="count">已撕成 1 片</p>
+</header>
+
+<main class="stage">
+  <canvas id="cv"></canvas>
+
+  <div class="done" id="done" hidden>
+    <div class="done-card">
+      <p class="big">拼回来了</p>
+      <p class="muted" id="done-line"></p>
+      <button class="btn" id="btn-again">再来一张</button>
+    </div>
+  </div>
+</main>
+
+<footer class="bar tools">
+  <!-- 撕的阶段 -->
+  <button class="btn ghost" id="btn-auto">替我撕到 16 片</button>
+  <button class="btn" id="btn-start" disabled>撕好了，开始拼</button>
+
+  <!-- 拼的阶段 -->
+  <button class="btn ghost" id="btn-peek">按住看原图</button>
+  <button class="btn ghost" id="btn-shuffle">重新打乱</button>
+
+  <!-- 一直都在 -->
+  <button class="btn ghost" id="btn-file">换张图</button>
+  <button class="btn ghost" id="btn-mute" aria-pressed="false">声音：开</button>
+  <input type="file" id="file" accept="image/*" hidden />
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
